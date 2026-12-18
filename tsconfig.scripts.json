@@ -4,11 +4,10 @@
     "noEmit": false,
     "outDir": "dist-scripts",
     "module": "CommonJS",
-    "moduleResolution": "Node",
     "noImplicitAny": false,
     "target": "ES2022",
     "esModuleInterop": true,
     "resolveJsonModule": true
   },
-  "include": ["scripts/**/*.ts", "src/**/*.ts"]
+  "include": ["scripts/**/*.ts"]
 }

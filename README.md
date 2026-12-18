@@ -75,13 +75,12 @@ In solver output, lowercase letters are walking moves and uppercase letters are 
 
 ## Adding levels
 
-Level files are JSON documents grouped under `src/levels/`. To add a level:
+Level files are JSON documents grouped under `src/levels/`, and `src/levels/index.ts` loads every JSON file in that tree automatically. To add a level:
 
 1. Add the JSON file to an appropriate directory under `src/levels/`.
-2. Import it and include it in `src/levels/index.ts`.
-3. Run `npm run check`.
+2. Run `npm run check`.
 
-`npm run gen:levels` writes generated candidates under `src/levels/generated/`. Review generated levels before importing and committing them.
+`npm run gen:levels` writes generated candidates under `src/levels/generated/`, so the game loads them too. Review generated levels before committing them.
 
 ## Analytics and ads
 

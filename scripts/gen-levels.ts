@@ -110,7 +110,7 @@ async function main() {
 
   console.log(`Wrote: ${indexPath}`);
   console.log(
-    `Now in src/levels/index.ts you can:\n  import { generatedLevels } from "./generated";\n  // and merge into your level list`,
+    "src/levels/index.ts loads these levels automatically. Review them before committing.",
   );
 
   // If we failed to make enough, exit non-zero (useful in CI).
