@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and Google AdSense in production builds, each switchable in `site.config.json`
+
 ## [2026-07-16]
 
 ### Added
