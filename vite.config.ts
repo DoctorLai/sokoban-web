@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { defineConfig } from "vite";
 import packageJson from "./package.json";
+import siteConfig from "./site.config.json";
+import { siteTags } from "./src/siteTags";
 
 const dateVersion = /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(packageJson.version);
 const versionLabel = dateVersion
@@ -24,4 +26,12 @@ export default defineConfig({
   define: {
     __APP_VERSION__: JSON.stringify(`${versionLabel} (${getCommitSha()})`),
   },
+  plugins: [
+    {
+      // Production builds only, so local development is not tracked or served ads.
+      name: "site-tags",
+      apply: "build",
+      transformIndexHtml: () => siteTags(siteConfig),
+    },
+  ],
 });

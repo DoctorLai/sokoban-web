@@ -43,6 +43,6 @@ Useful individual commands:
 4. Run `npm run check`.
 5. Open a pull request and complete the template.
 
-Generated levels belong under `src/levels/` and must be imported by `src/levels/index.ts`. Do not commit `dist/`, `coverage/`, or dependency directories.
+Level files, including generated ones, belong under `src/levels/`, where `src/levels/index.ts` loads them automatically. Do not commit `dist/`, `coverage/`, or dependency directories.
 
 By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).

@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and Google AdSense in production builds, each switchable in `site.config.json`
+
+### Fixed
+
+- Restored `npm run gen:levels`, which failed to compile
+
 ## [2026-07-16]
 
 ### Added
@@ -26,5 +34,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Made solution playback start from the board state that was actually solved
 
-[Unreleased]: https://github.com/doctorlai/sokoban-web/compare/2026-07-16...HEAD
-[2026-07-16]: https://github.com/doctorlai/sokoban-web/commits/main/
+[Unreleased]: https://github.com/doctorlai/sokoban-web/compare/11a889d...HEAD
+[2026-07-16]: https://github.com/doctorlai/sokoban-web/commits/11a889d
