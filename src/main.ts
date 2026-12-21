@@ -26,15 +26,25 @@ const solEl = document.getElementById("solution") as HTMLPreElement;
 const badge = document.getElementById("statusBadge") as HTMLSpanElement;
 const themeToggle = document.getElementById("themeToggle") as HTMLButtonElement;
 const appVersion = document.getElementById("appVersion") as HTMLSpanElement;
+const languageLink = document.getElementById(
+  "languageLink",
+) as HTMLAnchorElement;
 
-appVersion.textContent = `Version: ${__APP_VERSION__}`;
+const isChinese = document.documentElement.lang === "zh-CN";
+const text = (en: string, zh: string) => (isChinese ? zh : en);
+const readyBadge = badge.textContent;
+const solvedBadge = text("✅ Solved!", "✅ 已通关！");
+
+appVersion.textContent = text("Version: ", "版本：") + __APP_VERSION__;
 
 // ---- Theme (dark / light) ------------------------------------------------
 const THEME_KEY = "sokoban-theme";
 
 function applyTheme(dark: boolean) {
   document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-  themeToggle.textContent = dark ? "☀️ Light" : "🌙 Dark";
+  themeToggle.textContent = dark
+    ? text("☀️ Light", "☀️ 浅色")
+    : text("🌙 Dark", "🌙 深色");
 }
 
 (function initTheme() {
@@ -74,6 +84,7 @@ function setLevelToURL(id: string) {
   const newUrl = window.location.pathname + "?" + params.toString();
 
   window.history.replaceState({}, "", newUrl);
+  languageLink.search = new URLSearchParams({ level: id }).toString();
 }
 
 function setBadge(text: string) {
@@ -99,7 +110,7 @@ function loadLevel(lv: LevelJson) {
   solutionSteps = null;
   solEl.textContent = "";
 
-  setBadge("Ready");
+  setBadge(readyBadge);
   render();
 }
 
@@ -110,18 +121,13 @@ function render() {
   const { undo, redo } = history.stats();
   const win = isWin(state);
   const boxes = countOnGoals(state);
-  statsEl.textContent =
-    `Level: ${currentLevel?.id ?? "-"}
-` +
-    `Title: ${currentLevel?.title ?? "-"}
-` +
-    `Undo: ${undo}  Redo: ${redo}
-` +
-    `Boxes on goals: ${boxes.onGoals}/${boxes.total}
-` +
-    `Win: ${win ? "YES" : "NO"}
+  statsEl.textContent = `${text("Level", "关卡")}: ${currentLevel?.id ?? "-"}
+${text("Title", "标题")}: ${currentLevel?.title ?? "-"}
+${text("Undo", "撤销")}: ${undo}  ${text("Redo", "重做")}: ${redo}
+${text("Boxes on goals", "已就位的箱子")}: ${boxes.onGoals}/${boxes.total}
+${text("Win", "通关")}: ${win ? text("YES", "是") : text("NO", "否")}
 `;
-  if (win) setBadge("✅ Solved!");
+  if (win) setBadge(solvedBadge);
 }
 
 function countOnGoals(s: GameState): { onGoals: number; total: number } {
@@ -146,7 +152,7 @@ function move(dir: Dir) {
     solEl.textContent = "";
     render();
   }
-  if (!beforeWin && isWin(state)) setBadge("✅ Solved!");
+  if (!beforeWin && isWin(state)) setBadge(solvedBadge);
 }
 
 function reset() {
@@ -161,7 +167,7 @@ function reset() {
 
   solutionSteps = null;
   solEl.textContent = "";
-  setBadge("Ready");
+  setBadge(readyBadge);
   render();
 }
 
@@ -170,7 +176,7 @@ function undo() {
   if (history.undo(state)) {
     solutionSteps = null;
     solEl.textContent = "";
-    setBadge("Ready");
+    setBadge(readyBadge);
     render();
   }
 }
@@ -178,7 +184,7 @@ function undo() {
 function redo() {
   if (!state || playing) return;
   if (history.redo(state)) {
-    setBadge("Ready");
+    setBadge(readyBadge);
     render();
   }
 }
@@ -187,28 +193,37 @@ async function solve() {
   if (!state || playing) return;
   solutionSteps = null;
   solutionStart = null;
-  setBadge("Solving...");
-  solEl.textContent = "Solving, please wait...";
+  setBadge(text("Solving...", "求解中..."));
+  solEl.textContent = text("Solving, please wait...", "正在求解，请稍候...");
   const snapshot = cloneLevel(state);
   const res = await solveMinPushes(snapshot, 200_000);
+  const searchStats = `${text("Expanded", "扩展节点数")}: ${res.expanded ?? 0}
+${text("Time", "耗时")}: ${(res.timeMs ?? 0).toFixed(1)} ms`;
   if (!res.ok || !res.steps) {
-    setBadge("No solution");
-    solEl.textContent = `No solution found.
-Reason: ${res.reason ?? "unknown"}
-Expanded: ${res.expanded ?? 0}
-Time: ${(res.timeMs ?? 0).toFixed(1)} ms`;
+    const reasons: Record<string, string> = {
+      "Search limit exceeded.": "已达到搜索上限。",
+      "Immediate deadlock detected.": "检测到死锁。",
+      "No solution found.": "未找到解法。",
+    };
+    const reason = res.reason ?? text("unknown", "未知");
+    setBadge(text("No solution", "未找到解法"));
+    solEl.textContent = `${text("No solution found.", "未找到解法。")}
+${text("Reason", "原因")}: ${text(reason, reasons[reason] ?? reason)}
+${searchStats}`;
     return;
   }
   solutionSteps = res.steps;
   solutionStart = snapshot;
-  setBadge(`Solved (min pushes = ${res.minPushes})`);
-  solEl.textContent =
-    `Min pushes: ${res.minPushes}
-Expanded: ${res.expanded}
-Time: ${res.timeMs?.toFixed(1)} ms
+  setBadge(
+    text(
+      `Solved (min pushes = ${res.minPushes})`,
+      `已求解（最少推 ${res.minPushes} 次）`,
+    ),
+  );
+  solEl.textContent = `${text("Min pushes", "最少推动次数")}: ${res.minPushes}
+${searchStats}
 
-` +
-    `Moves (uppercase=push, lowercase=walk):
+${text("Moves (uppercase=push, lowercase=walk):", "步骤（大写表示推箱子，小写表示行走）：")}
 ${formatSteps(solutionSteps)}
 `;
 }
@@ -216,7 +231,7 @@ ${formatSteps(solutionSteps)}
 async function playSolution() {
   if (!state || !solutionSteps || !solutionStart || playing) return;
   playing = true;
-  setBadge("Playing...");
+  setBadge(text("Playing...", "演示中..."));
   state = cloneLevel(solutionStart);
   history = new History();
   history.init(state);
@@ -229,7 +244,7 @@ async function playSolution() {
     render();
   }
   playing = false;
-  setBadge(isWin(state) ? "✅ Solved!" : "Done");
+  setBadge(isWin(state) ? solvedBadge : text("Done", "演示结束"));
 }
 
 function setupLevelSelect() {
@@ -463,15 +478,16 @@ btnSave?.addEventListener("click", () => {
   const levelId = getCurrentLevelId();
   try {
     saveGameForLevel(levelId);
-    setBadge(`Saved (${levelId})`);
+    setBadge(`${text("Saved", "已保存")} (${levelId})`);
   } catch (e) {
     console.error(e);
-    setBadge("Save failed");
+    setBadge(text("Save failed", "保存失败"));
   }
 });
 
 btnLoad?.addEventListener("click", () => {
   const levelId = getCurrentLevelId();
   const ok = loadGameForLevel(levelId);
-  setBadge(ok ? `Loaded (${levelId})` : `No save (${levelId})`);
+  const status = ok ? text("Loaded", "已读取") : text("No save", "没有存档");
+  setBadge(`${status} (${levelId})`);
 });

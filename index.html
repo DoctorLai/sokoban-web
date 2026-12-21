@@ -3,13 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sokoban (Push Box) | 简易推箱子网页游戏</title>
+    <title>Sokoban (Push Box) - Online Puzzle Game and Solver</title>
+    <meta
+      name="description"
+      content="Play Sokoban online. Push boxes onto goals in over 70 levels, undo moves, save your progress, or watch a solution with the fewest pushes."
+    />
+    <meta
+      name="keywords"
+      content="Sokoban, push box, box pushing puzzle, online puzzle game, Sokoban solver"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/sokoban-web/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://doctorlai.github.io/sokoban-web/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://doctorlai.github.io/sokoban-web/zh/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://doctorlai.github.io/sokoban-web/"
+    />
   </head>
   <body>
     <header>
-      <strong>A Sokoban Game | 推箱子游戏</strong>
+      <h1>Sokoban (Push Box)</h1>
       <span class="badge" id="statusBadge">Ready</span>
       <div class="spacer"></div>
+      <a id="languageLink" href="./zh/" lang="zh-CN" hreflang="zh-CN"
+        >简体中文</a
+      >
       <span class="version" id="appVersion">Version: development</span>
       <span class="hint"
         >Controls: <span class="kbd">WASD</span>/<span class="kbd">Arrows</span
@@ -21,7 +48,11 @@
 
     <main>
       <section class="panel">
-        <select id="levelSelect"></select>
+        <p class="hint">
+          Push every box onto a circle. You can push one box at a time, but you
+          can't pull boxes.
+        </p>
+        <select id="levelSelect" aria-label="Level"></select>
 
         <div class="row" style="margin-top: 10px">
           <button id="btnReset">Reset</button>

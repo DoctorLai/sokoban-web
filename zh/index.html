@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>推箱子（Sokoban）- 在线益智游戏与求解器</title>
+    <meta
+      name="description"
+      content="在线玩推箱子（Sokoban），挑战 70 多个关卡。把所有箱子推到目标位置，随时撤销操作、保存进度，或观看推动次数最少的解法演示。"
+    />
+    <meta
+      name="keywords"
+      content="推箱子, Sokoban, 在线推箱子, 益智游戏, 推箱子求解器"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/sokoban-web/zh/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://doctorlai.github.io/sokoban-web/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://doctorlai.github.io/sokoban-web/zh/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://doctorlai.github.io/sokoban-web/"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>推箱子（Sokoban）</h1>
+      <span class="badge" id="statusBadge">就绪</span>
+      <div class="spacer"></div>
+      <a id="languageLink" href="../" lang="en" hreflang="en">English</a>
+      <span class="version" id="appVersion">版本：开发版</span>
+      <span class="hint">
+        移动：<span class="kbd">WASD</span> 或 <span class="kbd">方向键</span>，
+        撤销 <span class="kbd">Z</span>，重做 <span class="kbd">Y</span>， 重置
+        <span class="kbd">空格/R</span>
+      </span>
+      <button id="themeToggle">🌙 深色</button>
+    </header>
+
+    <main>
+      <section class="panel">
+        <p class="hint">
+          把所有箱子推到圆圈标记的目标位置。每次只能推一个箱子，不能拉。
+        </p>
+        <select id="levelSelect" aria-label="关卡"></select>
+
+        <div class="row" style="margin-top: 10px">
+          <button id="btnReset">重置</button>
+          <button id="btnUndo">撤销</button>
+          <button id="btnRedo">重做</button>
+          <div class="spacer"></div>
+          <button id="btnSave">保存</button>
+          <button id="btnLoad">读取</button>
+        </div>
+
+        <div class="row" style="margin-top: 10px">
+          <button id="btnSolve">求解</button>
+          <button id="btnPlay">演示解法</button>
+        </div>
+
+        <label style="margin-top: 10px">统计</label>
+        <pre id="stats"></pre>
+
+        <label style="margin-top: 10px">解法</label>
+        <pre id="solution"></pre>
+
+        <p class="hint" style="margin-top: 12px">
+          在
+          <a
+            href="https://github.com/doctorlai/sokoban-web"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          查看源代码。如有问题或建议，请
+          <a
+            href="https://github.com/doctorlai/sokoban-web/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            >提交反馈</a
+          >。也可以
+          <a
+            href="https://buymeacoffee.com/y0btg5r"
+            target="_blank"
+            rel="noopener noreferrer"
+            >请我喝杯咖啡</a
+          >，谢谢！
+        </p>
+      </section>
+
+      <section id="canvasWrap">
+        <canvas id="game" width="720" height="540"></canvas>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+
+    <div id="dpad" aria-label="屏幕方向键">
+      <button class="dpad-btn" data-dir="U" aria-label="上">▲</button>
+      <button class="dpad-btn" data-dir="L" aria-label="左">◀</button>
+      <button class="dpad-btn" data-dir="D" aria-label="下">▼</button>
+      <button class="dpad-btn" data-dir="R" aria-label="右">▶</button>
+    </div>
+  </body>
+</html>
