@@ -16,11 +16,13 @@
 [![Forks](https://img.shields.io/github/forks/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/forks)
 [![Open issues](https://img.shields.io/github/issues/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/issues)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/sokoban-web)
+[Ask DeepWiki](https://deepwiki.com/doctorlai/sokoban-web)
 
 A browser-based Sokoban game built with TypeScript and Vite. Play more than 70 bundled levels, save progress locally, undo or redo moves, and ask the built-in minimum-push solver for a solution.
 
-**Play:** [doctorlai.github.io/sokoban-web](https://doctorlai.github.io/sokoban-web/)
+**Play:** [English](https://doctorlai.github.io/sokoban-web/) | [简体中文](https://doctorlai.github.io/sokoban-web/zh/)
+
+Switching languages opens the same level on the other page. To keep your moves, save before switching and load the saved game afterward.
 
 <img width="898" height="574" alt="Sokoban Web game showing the level controls, game board, and solver" src="https://github.com/user-attachments/assets/7e9cb498-cd54-4ee3-a671-21d2b40301ba" />
 
@@ -84,7 +86,7 @@ Level files are JSON documents grouped under `src/levels/`, and `src/levels/inde
 
 ## Analytics and ads
 
-Production builds add two Google scripts to the `<head>` of `index.html`: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [`site.config.json`](site.config.json):
+Production builds add two Google scripts to the `<head>` of each page: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [`site.config.json`](site.config.json):
 
 | Key                      | Purpose                                                                                       |
 | ------------------------ | --------------------------------------------------------------------------------------------- |
@@ -99,6 +101,8 @@ Set a switch to `false` to remove that script; the two are independent. The buil
 Every pull request runs the complete quality gate. A separate coverage workflow posts a GitHub bot comment with overall and per-file Vitest coverage. Statements, branches, functions, and lines must each remain at or above 80%.
 
 Pushes to `main` that pass the same checks are deployed to GitHub Pages. The interface displays the release date and short Git commit, for example `Version: 2026-07-16 (054ffe1)`.
+
+Vite builds separate static pages for [English](index.html) and [Simplified Chinese](zh/index.html). Each includes its own instructions, description, keywords, canonical URL, and links to both language versions in the HTML. Level links use `?level=`, but the canonical URL always points to the language page without the query string.
 
 ## Project policies
 

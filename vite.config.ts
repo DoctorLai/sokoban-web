@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { defineConfig } from "vite";
-import packageJson from "./package.json";
-import siteConfig from "./site.config.json";
-import { siteTags } from "./src/siteTags";
+import packageJson from "./package.json" with { type: "json" };
+import siteConfig from "./site.config.json" with { type: "json" };
+import { siteTags } from "./src/siteTags.ts";
 
 const dateVersion = /^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(packageJson.version);
 const versionLabel = dateVersion
@@ -23,6 +23,9 @@ function getCommitSha(): string {
 
 export default defineConfig({
   base: "./",
+  build: {
+    rolldownOptions: { input: ["index.html", "zh/index.html"] },
+  },
   define: {
     __APP_VERSION__: JSON.stringify(`${versionLabel} (${getCommitSha()})`),
   },
