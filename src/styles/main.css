@@ -105,6 +105,25 @@ main {
   }
 }
 
+/* Right-aligned to stay clear of the D-pad. */
+footer {
+  padding: 0 var(--space-4) var(--space-4);
+  text-align: right;
+}
+
+/* Tutorial pages */
+.doc {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.doc img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* ==========================================================================
    Panels & Controls
    ========================================================================== */

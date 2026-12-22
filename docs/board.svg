@@ -1,0 +1,14 @@
+<!-- Level world1-001 after moves "rU", in the colors of src/core/render.ts. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 5" width="500" height="250">
+  <path fill="#7f7f7f" fill-opacity=".1" d="M0 0h10v5H0z" />
+  <path fill="#7f7f7f" fill-opacity=".55" fill-rule="evenodd" d="M0 0h10v5H0zM4 1h4v1H7v2H1V2h3z" />
+  <g fill="none" stroke="#7f7f7f" stroke-opacity=".9" stroke-width=".07">
+    <circle cx="4.5" cy="1.5" r=".18" />
+    <circle cx="5.5" cy="1.5" r=".18" />
+    <circle cx="6.5" cy="1.5" r=".18" />
+    <circle cx="7.5" cy="1.5" r=".18" />
+  </g>
+  <path fill="#50b478" fill-opacity=".65" d="M4.12 1.12h.76v.76h-.76z" />
+  <path fill="#dcaa50" fill-opacity=".65" d="M3.12 2.12h.76v.76h-.76zM5.12 2.12h.76v.76h-.76zM6.12 2.12h.76v.76h-.76z" />
+  <circle cx="4.5" cy="2.5" r=".22" fill="#5a96e6" fill-opacity=".8" />
+</svg>

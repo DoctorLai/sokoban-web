@@ -24,7 +24,15 @@ function getCommitSha(): string {
 export default defineConfig({
   base: "./",
   build: {
-    rolldownOptions: { input: ["index.html", "zh/index.html"] },
+    // List new pages in public/sitemap.xml too.
+    rolldownOptions: {
+      input: [
+        "index.html",
+        "zh/index.html",
+        "docs/index.html",
+        "zh/docs/index.html",
+      ],
+    },
   },
   define: {
     __APP_VERSION__: JSON.stringify(`${versionLabel} (${getCommitSha()})`),

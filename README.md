@@ -3,24 +3,32 @@
 [![CI](https://github.com/doctorlai/sokoban-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/doctorlai/sokoban-web/actions/workflows/ci.yml)
 [![Deploy to GitHub Pages](https://github.com/doctorlai/sokoban-web/actions/workflows/deploy.yaml/badge.svg?branch=main)](https://github.com/doctorlai/sokoban-web/actions/workflows/deploy.yaml)
 [![Coverage Report](https://github.com/doctorlai/sokoban-web/actions/workflows/coverage.yml/badge.svg)](https://github.com/doctorlai/sokoban-web/actions/workflows/coverage.yml)
-[![Last commit](https://img.shields.io/github/last-commit/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/commits/main)
 [![License](https://img.shields.io/github/license/doctorlai/sokoban-web)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/stargazers)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-Prettier-f7b93e.svg)](https://prettier.io/)
-[![Commit activity](https://img.shields.io/github/commit-activity/m/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/graphs/commit-activity)
-[![Watchers](https://img.shields.io/github/watchers/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/watchers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Top language](https://img.shields.io/github/languages/top/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/search?l=typescript)
-[![Repository size](https://img.shields.io/github/repo-size/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web)
-[![Open pull requests](https://img.shields.io/github/issues-pr/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/pulls)
-[![Forks](https://img.shields.io/github/forks/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/forks)
-[![Open issues](https://img.shields.io/github/issues/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/issues)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [Ask DeepWiki](https://deepwiki.com/doctorlai/sokoban-web)
+
+<details>
+<summary>Repository activity and languages</summary>
+
+[![Last commit](https://img.shields.io/github/last-commit/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/m/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/graphs/commit-activity)
+[![Top language](https://img.shields.io/github/languages/top/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/search?l=typescript)
+[![Repository size](https://img.shields.io/github/repo-size/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web)
+[![Stars](https://img.shields.io/github/stars/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/stargazers)
+[![Watchers](https://img.shields.io/github/watchers/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/watchers)
+[![Forks](https://img.shields.io/github/forks/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/forks)
+[![Open issues](https://img.shields.io/github/issues/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/issues)
+[![Open pull requests](https://img.shields.io/github/issues-pr/doctorlai/sokoban-web)](https://github.com/doctorlai/sokoban-web/pulls)
+
+</details>
 
 A browser-based Sokoban game built with TypeScript and Vite. Play more than 70 bundled levels, save progress locally, undo or redo moves, and ask the built-in minimum-push solver for a solution.
 
 **Play:** [English](https://doctorlai.github.io/sokoban-web/) | [简体中文](https://doctorlai.github.io/sokoban-web/zh/)
+
+**Tutorial:** [English](https://doctorlai.github.io/sokoban-web/docs/) | [简体中文](https://doctorlai.github.io/sokoban-web/zh/docs/)
 
 Switching languages opens the same level on the other page. To keep your moves, save before switching and load the saved game afterward.
 
@@ -102,7 +110,7 @@ Every pull request runs the complete quality gate. A separate coverage workflow 
 
 Pushes to `main` that pass the same checks are deployed to GitHub Pages. The interface displays the release date and short Git commit, for example `Version: 2026-07-16 (054ffe1)`.
 
-Vite builds separate static pages for [English](index.html) and [Simplified Chinese](zh/index.html). Each includes its own instructions, description, keywords, canonical URL, and links to both language versions in the HTML. Level links use `?level=`, but the canonical URL always points to the language page without the query string.
+Vite builds separate static pages for the game ([English](index.html), [Simplified Chinese](zh/index.html)) and the tutorial ([English](docs/index.html), [Simplified Chinese](zh/docs/index.html)). Each includes its own text, description, keywords, canonical URL, and links to both language versions in the HTML. Level links use `?level=`, but the canonical URL always points to the language page without the query string. [`public/sitemap.xml`](public/sitemap.xml) lists every page, and the tests fail if one is missing.
 
 ## Project policies
 

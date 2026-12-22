@@ -195,6 +195,8 @@ async function solve() {
   solutionStart = null;
   setBadge(text("Solving...", "求解中..."));
   solEl.textContent = text("Solving, please wait...", "正在求解，请稍候...");
+  // The solver blocks the page, so let the browser show the message first.
+  await sleep(50);
   const snapshot = cloneLevel(state);
   const res = await solveMinPushes(snapshot, 200_000);
   const searchStats = `${text("Expanded", "扩展节点数")}: ${res.expanded ?? 0}
@@ -237,8 +239,14 @@ async function playSolution() {
   history.init(state);
   render();
 
-  for (const st of solutionSteps) {
+  const steps = solutionSteps;
+  for (const st of steps) {
     await sleep(35);
+    // Stop if another level or a saved game has replaced the board.
+    if (solutionSteps !== steps) {
+      playing = false;
+      return;
+    }
     applyMove(state, st.dir);
     history.push(state);
     render();
@@ -306,6 +314,8 @@ function setupButtons() {
 
 function setupKeyboard() {
   window.addEventListener("keydown", (e) => {
+    // Leave browser shortcuts such as Ctrl+R alone.
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
 
     if (k === "arrowup" || k === "w") return (e.preventDefault(), move("U"));
