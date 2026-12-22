@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>推箱子玩法教程：规则、操作与技巧</title>
+    <meta
+      name="description"
+      content="了解推箱子（Sokoban）的规则、键盘和触屏操作、避免箱子卡死的技巧，以及如何保存进度和使用求解器。"
+    />
+    <meta
+      name="keywords"
+      content="推箱子, 推箱子玩法, 推箱子规则, 推箱子教程, 推箱子技巧"
+    />
+    <link
+      rel="canonical"
+      href="https://doctorlai.github.io/sokoban-web/zh/docs/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://doctorlai.github.io/sokoban-web/docs/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://doctorlai.github.io/sokoban-web/zh/docs/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://doctorlai.github.io/sokoban-web/docs/"
+    />
+    <script>
+      // Match the theme chosen in the game, or the system setting.
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sokoban-theme") ??
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <header>
+      <h1>推箱子玩法教程</h1>
+      <div class="spacer"></div>
+      <a href="../../docs/" lang="en" hreflang="en">English</a>
+      <a href="../">开始游戏</a>
+    </header>
+
+    <main class="doc">
+      <h2>规则</h2>
+      <p>把所有箱子都推到目标位置，即可通关。</p>
+      <img
+        src="../../docs/board.svg"
+        width="500"
+        height="250"
+        alt="四周是灰色墙壁的推箱子棋盘。蓝色圆点已把一个箱子推到四个目标位置中的第一个，这个箱子变成了绿色，另外还有三个橙色箱子。"
+      />
+      <ul>
+        <li>蓝色圆点是你。</li>
+        <li>橙色方块是箱子，推到目标位置后会变成绿色。</li>
+        <li>灰色圆圈是目标位置，灰色实心方块是墙。</li>
+        <li>
+          走向箱子，就能把它推动一格。箱子后面那一格必须是空的，所以不能同时推两个箱子。
+        </li>
+        <li>箱子只能推，不能拉。</li>
+      </ul>
+      <p>
+        可以从
+        <a href="../?level=world1-001">Hello World!</a> 开始，也就是图中的关卡。
+      </p>
+
+      <h2>操作</h2>
+      <ul>
+        <li>
+          移动：方向键或 <span class="kbd">W</span> <span class="kbd">A</span>
+          <span class="kbd">S</span>
+          <span class="kbd">D</span>
+        </li>
+        <li>撤销：<span class="kbd">Z</span></li>
+        <li>重做：<span class="kbd">Y</span></li>
+        <li>
+          重置关卡：<span class="kbd">R</span> 或
+          <span class="kbd">空格</span>。重置后无法撤销。
+        </li>
+      </ul>
+      <p>在触屏设备上，请使用屏幕上的方向按钮，按住可以连续移动。</p>
+
+      <h2>避免卡死</h2>
+      <p>箱子不能拉，所以有些操作只能靠撤销来挽回：</p>
+      <ul>
+        <li>
+          推进墙角的箱子再也无法移动。只有墙角是目标位置时，才能把箱子推进去。
+        </li>
+        <li>靠墙的箱子只能沿着墙移动。推之前，先确认这面墙边有目标位置。</li>
+        <li>靠墙并排的两个箱子会互相卡住。</li>
+        <li>先填满离入口最远的目标位置，以免推好的箱子挡路。</li>
+      </ul>
+      <p>
+        练习关卡：<a href="../?level=world1-003">Corners matter</a> 和
+        <a href="../?level=world1-006">Trap Corners</a>。
+      </p>
+
+      <h2>保存与分享</h2>
+      <p>
+        <strong>保存</strong
+        >会在这个浏览器中为每个关卡保留一份存档。<strong>读取</strong>可以恢复局面，但不能再撤销之前的步骤。网页地址中包含当前关卡，可以收藏或发给别人，但不包含你走过的步骤。
+      </p>
+
+      <h2>使用求解器</h2>
+      <p>
+        <strong>求解</strong
+        >会从当前局面出发，寻找推动次数最少的解法，<strong>演示解法</strong>会在棋盘上播放它。在步骤列表中，<code>u</code>、<code>d</code>、<code>l</code>、<code
+          >r</code
+        >
+        分别表示上、下、左、右，小写表示行走，大写表示推箱子。
+      </p>
+      <p>
+        多数关卡不到一秒就能求解。较大的关卡可能需要 30
+        秒以上，求解期间页面不会响应，请先保存进度。
+      </p>
+      <ul>
+        <li>“已达到搜索上限”表示求解器已放弃，关卡仍可能有解。</li>
+        <li>“检测到死锁”表示有箱子已无法到达目标位置，请撤销或重置。</li>
+      </ul>
+
+      <h2>获取帮助</h2>
+      <p>
+        如有问题，请在 GitHub 上<a
+          href="https://github.com/doctorlai/sokoban-web/issues"
+          >提交反馈</a
+        >。想在自己的电脑上运行游戏或添加关卡，请阅读
+        <a href="https://github.com/doctorlai/sokoban-web#readme">README</a
+        >（英文）。
+      </p>
+      <p class="hint">
+        <a href="https://github.com/doctorlai/sokoban-web/blob/main/PRIVACY.md"
+          >隐私政策</a
+        >（英文，包括 Cookie、广告及退出方式）
+      </p>
+    </main>
+  </body>
+</html>

@@ -10,11 +10,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and Google AdSense in production builds, each switchable in `site.config.json`
 - A Simplified Chinese game page and language switcher, with localized search metadata and canonical URLs for both English and Chinese
+- Tutorial pages in English and Chinese, linked from the game, and a `sitemap.xml` that lists every page
+- A privacy policy link on every page, and how to opt out of ad cookies and Google Analytics in `PRIVACY.md`
 
 ### Fixed
 
 - Restored `npm run gen:levels`, which failed to compile
 - Kept the controls and board reachable on narrow screens in both languages
+- Stopped browser shortcuts such as Ctrl+R from resetting the game or moving the player
+- Stopped solution playback from moving boxes after another level or a saved game is loaded
+- Made the "Solving" message appear while the solver runs
 
 ## [2026-07-16]
 

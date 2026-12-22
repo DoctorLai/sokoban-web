@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Play Sokoban: Rules, Controls and Tips</title>
+    <meta
+      name="description"
+      content="Learn the rules of Sokoban, the keyboard and touch controls, how to avoid getting boxes stuck, and how to save a game or use the solver."
+    />
+    <meta
+      name="keywords"
+      content="Sokoban, how to play Sokoban, Sokoban rules, Sokoban tutorial, Sokoban tips"
+    />
+    <link
+      rel="canonical"
+      href="https://doctorlai.github.io/sokoban-web/docs/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://doctorlai.github.io/sokoban-web/docs/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://doctorlai.github.io/sokoban-web/zh/docs/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://doctorlai.github.io/sokoban-web/docs/"
+    />
+    <script>
+      // Match the theme chosen in the game, or the system setting.
+      document.documentElement.dataset.theme =
+        localStorage.getItem("sokoban-theme") ??
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <header>
+      <h1>How to play Sokoban</h1>
+      <div class="spacer"></div>
+      <a href="../zh/docs/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+      <a href="../">Play the game</a>
+    </header>
+
+    <main class="doc">
+      <h2>Rules</h2>
+      <p>You solve a level when every box is on a goal.</p>
+      <img
+        src="./board.svg"
+        width="500"
+        height="250"
+        alt="A Sokoban board surrounded by gray walls. The blue circle has pushed one box onto the first of four goals, and that box is green. Three orange boxes are left."
+      />
+      <ul>
+        <li>You are the blue circle.</li>
+        <li>
+          Orange squares are boxes. A box turns green when it is on a goal.
+        </li>
+        <li>Gray rings are goals, and solid gray squares are walls.</li>
+        <li>
+          Walk into a box to push it one square. The square behind it must be
+          free, so you can't push two boxes at once.
+        </li>
+        <li>You can't pull a box.</li>
+      </ul>
+      <p>
+        Start with <a href="../?level=world1-001">Hello World!</a>, the level in
+        the picture.
+      </p>
+
+      <h2>Controls</h2>
+      <ul>
+        <li>
+          Move: arrow keys or <span class="kbd">W</span>
+          <span class="kbd">A</span> <span class="kbd">S</span>
+          <span class="kbd">D</span>
+        </li>
+        <li>Undo: <span class="kbd">Z</span></li>
+        <li>Redo: <span class="kbd">Y</span></li>
+        <li>
+          Reset the level: <span class="kbd">R</span> or
+          <span class="kbd">Space</span>. You can't undo a reset.
+        </li>
+      </ul>
+      <p>
+        On a touch screen, use the arrow buttons. Hold one down to keep moving.
+      </p>
+
+      <h2>Avoid getting stuck</h2>
+      <p>You can't pull, so only Undo can take back some pushes:</p>
+      <ul>
+        <li>
+          A box in a corner can't move again. Push one there only if the corner
+          is a goal.
+        </li>
+        <li>
+          A box against a wall can only slide along it. Check that there is a
+          goal along that wall first.
+        </li>
+        <li>Two boxes side by side against a wall block each other.</li>
+        <li>
+          Fill the goals farthest from the entrance first, so finished boxes
+          don't block the way.
+        </li>
+      </ul>
+      <p>
+        Practice on <a href="../?level=world1-003">Corners matter</a> and
+        <a href="../?level=world1-006">Trap Corners</a>.
+      </p>
+
+      <h2>Save and share</h2>
+      <p>
+        <strong>Save</strong> keeps one saved game per level in this browser.
+        <strong>Load</strong> brings back the board, but not the moves you could
+        undo. The page address includes the level, so you can bookmark it or
+        send it to someone. It doesn't include your moves.
+      </p>
+
+      <h2>Use the solver</h2>
+      <p>
+        <strong>Solve</strong> looks for a solution with the fewest pushes from
+        the current position. <strong>Play Solution</strong> shows it on the
+        board. In the list of moves, <code>u</code>, <code>d</code>,
+        <code>l</code> and <code>r</code> mean up, down, left and right.
+        Lowercase letters are steps and uppercase letters are pushes.
+      </p>
+      <p>
+        Most levels take less than a second. Large ones can take 30 seconds or
+        more, and the page doesn't respond while the solver is working, so save
+        your game first.
+      </p>
+      <ul>
+        <li>
+          "Search limit exceeded" means that the solver gave up. The level may
+          still have a solution.
+        </li>
+        <li>
+          "Immediate deadlock detected" means that a box can no longer reach a
+          goal. Undo or reset.
+        </li>
+      </ul>
+
+      <h2>Get help</h2>
+      <p>
+        <a href="https://github.com/doctorlai/sokoban-web/issues"
+          >Report a problem</a
+        >
+        on GitHub. To run the game on your computer or add a level, read the
+        <a href="https://github.com/doctorlai/sokoban-web#readme">README</a>.
+      </p>
+      <p class="hint">
+        <a href="https://github.com/doctorlai/sokoban-web/blob/main/PRIVACY.md"
+          >Privacy policy</a
+        >
+        (cookies, ads and how to opt out)
+      </p>
+    </main>
+  </body>
+</html>
